@@ -22,7 +22,7 @@ model User {
   fullName String
   email    String @unique
   address  String
-  contact  String @db.VarChar(10)
-  password String
+  contact  String @db.VarChar(15)
+  password String @db.VarChar(100)
   role     Role   @default(User)
 }

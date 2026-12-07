@@ -4,6 +4,7 @@ export interface IUser{
     email:string,
     contact:string,
     password:string,
-    age:number,
+    age?:number,
+    role:"User"|"Admin"
     address:string
 }

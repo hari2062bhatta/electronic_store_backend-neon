@@ -1,28 +1,21 @@
 import express from "express"
 import dotenv from "dotenv"
 import { prisma } from "./src/lib/prisma.js"
+import userRouter from "./src/routes/user.routes.js"
+import globalErrorHandling from "./src/middleware/globalErrorHandling.js"
+import cors from 'cors'
 dotenv.config()
 const App=express()
-App.post("/create",async(req,res)=>{
-   const {fullName, email,password,contact,address,role}=req.body
-      try{
-        const response=await prisma.user.create({data:{
-           fullName:"hari",
-           email:"hari@gmail.com",
-           password:"12345",
-           contact:"90572098",
-           address:"chitwan",
-           role:"User"
-        }})
-            console.log(response)
-            res.status(201).json({success:true,message:response})
-    }
-    catch(err){
-        console.log(err)
+App.use(cors({
+    origin:"http://localhost:5173",
+    credentials:true
+}))
+App.use(express.json())
+App.use("/api/user",userRouter)
 
-    }
+App.use(globalErrorHandling)
 
-})
+
 App.listen(process.env.PORT,()=>{
     console.log("server has started and working  ")
 })
