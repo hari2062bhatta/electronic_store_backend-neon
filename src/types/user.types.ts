@@ -8,3 +8,15 @@ export interface IUser{
     role:"User"|"Admin"
     address:string
 }
+
+export interface AuthUser{
+    id:string,
+    role:"Admin"|"User"
+}
+declare global{
+    namespace Express{
+            interface Request{
+                user?:AuthUser
+            }
+    }
+}
