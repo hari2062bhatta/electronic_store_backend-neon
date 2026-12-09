@@ -32,6 +32,7 @@ export async function creataUser(req: Request<{}, {}, IUser>, res: Response) {
 export async function viewUser(req: Request, res: Response) {
   const response = await prisma.user.findMany({
     select: {
+      id: true,
       email: true,
       fullName: true,
       address: true,
@@ -74,7 +75,7 @@ export async function loginUser(req: Request<{}, {}, ILogin>, res: Response) {
     res.cookie("access_token", access_token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
-      maxAge:  15 * 60 * 1000,
+      maxAge: 15 * 60 * 1000,
       sameSite: "lax",
       path: "/",
     });
@@ -85,7 +86,9 @@ export async function loginUser(req: Request<{}, {}, ILogin>, res: Response) {
       sameSite: "lax",
       path: "/api/user/refresh",
     });
-   return  res.status(201).json({success:true,message:"user login successfully"})
+    return res
+      .status(201)
+      .json({ success: true, message: "user login successfully" });
   }
   throw new appError("invalid credentials", 401);
 }
@@ -127,4 +130,40 @@ export async function refreshToken(req: Request, res: Response) {
   });
 
   return res.status(200).json({ success: true, message: "token refreshed" });
+}
+
+export async function profile(req: Request, res: Response) {
+  try {
+    const response = await prisma.user.findUnique({
+      where: { id: Number(req.user?.id)},
+      select: {
+        id: true,
+        fullName: true,
+        email: true,
+        contact:true
+      },
+    });
+    return res.status(200).json({ success: true, data: response });
+  } catch (err) {
+    console.log(err);
+    throw new appError(`{${err}`, 500);
+  }
+}
+
+export async function logout(req:Request,res:Response){
+
+    res.clearCookie("access_token", {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "none",
+    path: "/"
+  });
+  res.clearCookie("refresh_token", {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "none",
+    path: "/"
+  });
+    res.status(200).json({success:true,message:"logout successfull"})
+
 }

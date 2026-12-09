@@ -15,10 +15,13 @@ App.use(cors({
 App.use(cookie_parser())
 App.use(express.json())
 App.use("/api/user",userRouter)
+App.get("/test",(req,res)=>{
+    res.send("test api ")
+})
 
 App.use(globalErrorHandling)
 
 
-App.listen(process.env.PORT,()=>{
+App.listen(process.env.PORT||5000,()=>{
     console.log("server has started and working  ")
 })

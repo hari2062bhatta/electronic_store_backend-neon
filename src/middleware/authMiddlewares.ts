@@ -17,6 +17,7 @@ const authMiddleware = (req: Request, res: Response, next: NextFunction) => {
   try {
     const decoded = jwt.verify(token, secret) as AuthUser;
     req.user = { id: decoded.id, role: decoded.role };
+    console.log("passed middlewaers")
     next();
   } catch {
     throw new appError("Invalid or expired token", 401);
