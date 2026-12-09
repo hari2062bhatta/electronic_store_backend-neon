@@ -5,6 +5,7 @@ import userRouter from "./src/routes/user.routes.js"
 import globalErrorHandling from "./src/middleware/globalErrorHandling.js"
 import cors from 'cors'
 import cookie_parser from "cookie-parser"
+import productRouter from "./src/routes/product.routes.js"
 dotenv.config()
 const App=express()
 
@@ -15,6 +16,7 @@ App.use(cors({
 App.use(cookie_parser())
 App.use(express.json())
 App.use("/api/user",userRouter)
+App.use("/api/product",productRouter)
 App.get("/test",(req,res)=>{
     res.send("test api ")
 })

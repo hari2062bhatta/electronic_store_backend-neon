@@ -26,3 +26,15 @@ model User {
   password String @db.VarChar(100)
   role     Role   @default(User)
 }
+
+model Product{
+  id Int @id @default(autoincrement())
+  product_name String 
+  brand String 
+  category String
+  stock Int @default(0)
+  discreption String 
+  price Int 
+  img String ?
+  discount Int @default(0)
+}
