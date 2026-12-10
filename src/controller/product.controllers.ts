@@ -1,5 +1,5 @@
 import {prisma} from "../lib/prisma.js"
-import type   {Request,Response} from "express"
+import type   {NextFunction, Request,Response} from "express"
 import appError from "../utils/appError.js"
 
 interface IAddProduct{
@@ -26,7 +26,7 @@ const {product_name,brand,stock,category,description,price,discount}=req.body
     price: Number(price),
     stock: Number(stock),
     discount: Number(discount),
-    img: req.file?.filename??null
+    img: req.file?.path??null
   }
 });
    res.status(201).json({success:true,message:"product added successfully"})
@@ -37,6 +37,20 @@ const {product_name,brand,stock,category,description,price,discount}=req.body
    throw new appError(`${err}`,500)
 
       }
+
+}
+
+export async function viewProduct(req:Request,res:Response,next:NextFunction){
+
+   try{
+      const response=await prisma.product.findMany()
+      res.status(200).json({success:true,data:response})
+
+   }
+   catch(err){
+         throw new appError("internal server error ",500)
+   }
+
 
 }
 
