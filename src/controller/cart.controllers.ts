@@ -75,7 +75,7 @@ export const updateCart = async (
   const findCart = await prisma.cart.findFirst({
     where: {
       id: cartId,
-      userId: Number(req.user.id)
+      userId: Number(req.user?.id)
     }
   });
 
@@ -88,7 +88,6 @@ export const updateCart = async (
     const product = await prisma.product.findUnique({
       where: {
         id: findCart.p_id,
-        userId:Number(req.user.id)
       }
     });
 
@@ -171,6 +170,6 @@ export const removeCart = async (
 
 export const viewCart=async(req:Request,res:Response)=>{
 
-    const response=await prisma.cart.findMany({where:{userId:Number(req.user?.id)}})
+    const response=await prisma.cart.findMany({where:{userId:Number(req.user?.id)},include:{product:true}})
     res.status(200).json({success:true,data:response})
 }

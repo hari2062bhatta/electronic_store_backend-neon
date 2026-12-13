@@ -6,7 +6,7 @@ const cartRouter=express.Router()
 
 cartRouter.post("/addcart/:product_id",authMiddleware,addCart)
 cartRouter.put("/update/:id/:type",authMiddleware,updateCart)
-cartRouter.delete("/deletecart",authMiddleware,removeCart)
+cartRouter.delete("/deletecart/:id",authMiddleware,removeCart)
 cartRouter.get("/viewcart",authMiddleware,viewCart)
 
 
