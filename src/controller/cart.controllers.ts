@@ -55,7 +55,7 @@ export const addCart = async (
 
 
 export const updateCart = async (
-  req: Request<{ id: string; type: string }>,
+  req: Request<{ id: string; type:"increment"|"decrement"}>,
   res: Response
 ) => {
   const { id, type } = req.params;
@@ -74,8 +74,8 @@ export const updateCart = async (
   // Find cart belonging to logged-in user
   const findCart = await prisma.cart.findFirst({
     where: {
-      id: cartId,
-      userId: Number(req.user?.id)
+      id:cartId,
+      userId: Number(req?.user?.id)
     }
   });
 

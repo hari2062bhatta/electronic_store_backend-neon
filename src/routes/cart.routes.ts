@@ -5,8 +5,8 @@ import { addCart, removeCart, updateCart, viewCart } from "../controller/cart.co
 const cartRouter=express.Router()
 
 cartRouter.post("/addcart/:product_id",authMiddleware,addCart)
-cartRouter.put("/update/:id/:type",authMiddleware,updateCart)
-cartRouter.delete("/deletecart/:id",authMiddleware,removeCart)
+cartRouter.patch("/update/:id/:type",authMiddleware,updateCart)
+cartRouter.delete("/delete/:id",authMiddleware,removeCart)
 cartRouter.get("/viewcart",authMiddleware,viewCart)
 
 
