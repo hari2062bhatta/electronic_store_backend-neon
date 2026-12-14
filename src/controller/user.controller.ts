@@ -64,7 +64,7 @@ export async function loginUser(req: Request<{}, {}, ILogin>, res: Response) {
     const access_token = jwt.sign(
       { id: user.id, role: user.role },
       access_secret,
-      { expiresIn: "15m" },
+      { expiresIn: "1m" },
     );
     const refresh_token = jwt.sign(
       { id: user.id, role: user.role },
@@ -75,7 +75,7 @@ export async function loginUser(req: Request<{}, {}, ILogin>, res: Response) {
     res.cookie("access_token", access_token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
-      maxAge: 15 * 60 * 1000,
+      maxAge: 60 * 1000,
       sameSite: "lax",
       path: "/",
     });
@@ -84,7 +84,7 @@ export async function loginUser(req: Request<{}, {}, ILogin>, res: Response) {
       secure: process.env.NODE_ENV === "production",
       maxAge: 7 * 24 * 60 * 60 * 1000,
       sameSite: "lax",
-      path: "/api/user/refresh",
+      path: "/api/user/refreshtoken",
     });
     return res
       .status(201)
@@ -118,7 +118,7 @@ export async function refreshToken(req: Request, res: Response) {
   const role = verify_refresh_token.role;
 
   const new_token = jwt.sign({ id, role }, process.env.ACCESS_SECRET, {
-    expiresIn: "15m",
+    expiresIn: "1m",
   });
 
   res.cookie("access_token", new_token, {
@@ -126,7 +126,7 @@ export async function refreshToken(req: Request, res: Response) {
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
     path: "/",
-    maxAge: 15 * 60 * 1000,
+    maxAge:  60 * 1000,
   });
 
   return res.status(200).json({ success: true, message: "token refreshed" });
@@ -150,20 +150,26 @@ export async function profile(req: Request, res: Response) {
   }
 }
 
-export async function logout(req:Request,res:Response){
 
-    res.clearCookie("access_token", {
+export async function logout(req: Request, res: Response) {
+
+  res.clearCookie("access_token", {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
-    sameSite: "none",
-    path: "/"
+    sameSite: "lax",
+    path: "/",
   });
+
   res.clearCookie("refresh_token", {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
-    sameSite: "none",
-    path: "/"
+    sameSite: "lax",
+    path: "/api/user/refreshtoken",
   });
-    res.status(200).json({success:true,message:"logout successfull"})
 
+  return res.status(200).json({
+    success: true,
+    message: "Logout successful",
+  });
 }
+
