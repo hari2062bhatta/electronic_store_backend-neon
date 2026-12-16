@@ -15,3 +15,22 @@ export const Role = {
 } as const
 
 export type Role = (typeof Role)[keyof typeof Role]
+
+
+export const PaymentStatus = {
+  failed: 'failed',
+  success: 'success',
+  pending: 'pending'
+} as const
+
+export type PaymentStatus = (typeof PaymentStatus)[keyof typeof PaymentStatus]
+
+
+export const DelivaryStatus = {
+  deliverd: 'deliverd',
+  return: 'return',
+  progress: 'progress',
+  not_yet: 'not_yet'
+} as const
+
+export type DelivaryStatus = (typeof DelivaryStatus)[keyof typeof DelivaryStatus]

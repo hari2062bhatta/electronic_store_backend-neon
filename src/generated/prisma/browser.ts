@@ -28,7 +28,22 @@ export type User = Prisma.UserModel
  */
 export type Product = Prisma.ProductModel
 /**
+ * Model Order
+ * 
+ */
+export type Order = Prisma.OrderModel
+/**
+ * Model OrderItem
+ * 
+ */
+export type OrderItem = Prisma.OrderItemModel
+/**
  * Model Cart
  * 
  */
 export type Cart = Prisma.CartModel
+/**
+ * Model Payment
+ * 
+ */
+export type Payment = Prisma.PaymentModel
