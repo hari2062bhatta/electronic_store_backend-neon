@@ -14,11 +14,11 @@ export const createOrder = async (
   res: Response
 ) => {
   const cart = req.body.cart;
-
-  const response = await prisma.order.create({
+   console.log(cart)
+ try{
+   const response = await prisma.order.create({
     data: {
       userId: Number(req.user?.id),
-
       items: {
         create: cart.map((item) => ({
           productId: item.productId,
@@ -33,14 +33,23 @@ export const createOrder = async (
   });
 
   res.status(201).json({
+    success:true,
     message: "Order created successfully",
     order: response
   });
+
+ }
+ catch(err){
+  console.log(err)
+
+ }
 };
 
 
 
 export const createPayment=async(req:Request,res:Response)=>{
+
+  
 
     
 }

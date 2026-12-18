@@ -7,6 +7,7 @@ import cors from 'cors'
 import cookie_parser from "cookie-parser"
 import productRouter from "./src/routes/product.routes.js"
 import cartRouter from "./src/routes/cart.routes.js"
+import paymentRouter from "./src/routes/payment.routes.js"
 dotenv.config()
 const App=express()
 
@@ -19,6 +20,7 @@ App.use(express.json())
 App.use("/api/user",userRouter)
 App.use("/api/product",productRouter)
 App.use("/api/cart",cartRouter)
+App.use("/api/order",paymentRouter)
 App.get("/test",(req,res)=>{
     res.send("test api ")
 })
